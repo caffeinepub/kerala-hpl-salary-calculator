@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sora";
+  src: url("/assets/fonts/Sora.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Kerala forest green palette */
+    --background: 0.97 0.008 95;
+    --foreground: 0.18 0.04 145;
+
+    --card: 0.995 0.004 90;
+    --card-foreground: 0.18 0.04 145;
+
+    --popover: 0.995 0.004 90;
+    --popover-foreground: 0.18 0.04 145;
+
+    /* Deep forest green primary */
+    --primary: 0.35 0.1 152;
+    --primary-foreground: 0.98 0.004 90;
+
+    --secondary: 0.93 0.018 140;
+    --secondary-foreground: 0.28 0.07 150;
+
+    --muted: 0.93 0.012 120;
+    --muted-foreground: 0.48 0.03 145;
+
+    --accent: 0.88 0.04 140;
+    --accent-foreground: 0.25 0.07 150;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    /* Success green for results */
+    --success: 0.55 0.16 154;
+    --success-foreground: 0.97 0.004 90;
+    --success-muted: 0.9 0.06 154;
+
+    --border: 0.87 0.025 140;
+    --input: 0.87 0.025 140;
+    --ring: 0.45 0.08 150;
+
+    --chart-1: 0.55 0.16 154;
+    --chart-2: 0.48 0.12 195;
+    --chart-3: 0.62 0.14 95;
+    --chart-4: 0.68 0.18 55;
+    --chart-5: 0.72 0.14 25;
+
+    --sidebar: 0.97 0.008 95;
+    --sidebar-foreground: 0.18 0.04 145;
+    --sidebar-primary: 0.35 0.1 152;
+    --sidebar-primary-foreground: 0.98 0.004 90;
+    --sidebar-accent: 0.88 0.04 140;
+    --sidebar-accent-foreground: 0.25 0.07 150;
+    --sidebar-border: 0.87 0.025 140;
+    --sidebar-ring: 0.45 0.08 150;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    background-image:
+      radial-gradient(ellipse at 20% 10%, oklch(0.88 0.045 150 / 0.4) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 90%, oklch(0.90 0.03 120 / 0.3) 0%, transparent 50%);
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .text-success {
+    color: oklch(var(--success));
+  }
+  .bg-success {
+    background-color: oklch(var(--success));
+  }
+  .bg-success-muted {
+    background-color: oklch(var(--success-muted));
+  }
+  .border-success {
+    border-color: oklch(var(--success));
+  }
+  .text-success-foreground {
+    color: oklch(var(--success-foreground));
+  }
+
+  .font-display {
+    font-family: "Fraunces", Georgia, serif;
+  }
+
+  .card-shadow {
+    box-shadow:
+      0 1px 3px oklch(0.3 0.06 145 / 0.08),
+      0 4px 16px oklch(0.3 0.06 145 / 0.08),
+      0 0 0 1px oklch(var(--border));
+  }
+
+  .result-shadow {
+    box-shadow:
+      0 2px 8px oklch(0.35 0.1 152 / 0.12),
+      0 8px 32px oklch(0.35 0.1 152 / 0.1),
+      0 0 0 1px oklch(var(--success) / 0.2);
+  }
+}
